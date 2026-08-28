@@ -72,10 +72,10 @@ applications, including:
 ### Generated Security Report
 ![Generated report](screenshots/generated_report.png)
 
-### SecuriCore Running
+### Nikto Scanner Results
 ![Nikto results](screenshots/nikto_scanner_results.png)
 
-### Generated Security Report
+### Before vs. After SQLmap Filtering
 ![Before vs. after SQLmap filtering](screenshots/before_vs_after_filtering.png)
 
 ## Limitations and Future Improvements
