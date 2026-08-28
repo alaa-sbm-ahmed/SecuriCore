@@ -66,8 +66,17 @@ applications, including:
 
 ## Example Output
 
-Screenshots of SecuriCore running and its generated security reports
-are available in the `screenshots` directory.
+### SecuriCore Running
+![SecuriCore running](screenshots/securicore_running.png)
+
+### Generated Security Report
+![Generated report](screenshots/generated_report.png)
+
+### SecuriCore Running
+![Nikto results](screenshots/nikto_scanner_results.png)
+
+### Generated Security Report
+![Before vs. after SQLmap filtering](screenshots/before_vs_after_filtering.png)
 
 ## Limitations and Future Improvements
 
