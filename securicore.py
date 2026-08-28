@@ -1,9 +1,27 @@
+"""
+SecuriCore
+
+Automated web application vulnerability assessment and reporting tool.
+
+SecuriCore integrates several open-source security tools, filters their
+outputs, and generates a PDF report containing relevant findings and
+remediation recommendations.
+
+Developed as a BSc Cyber Security and Digital Forensics final-year project.
+
+Author: Alaa Ahmed
+"""
+
 import subprocess
 import os
 import re
 import datetime
 from reportlab.pdfgen import canvas
 from textwrap import wrap
+
+# Default Gobuster wordlist path used in Kali Linux.
+# Change this if the wordlist is stored elsewhere.
+GOBUSTER_WORDLIST = "/usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt"
 
 # Scanning function
 
@@ -36,9 +54,8 @@ def nmapScan(url):
     
 def gobusterScan(url):
     print(f"-- Starting Gobuster scan on: {url}")
-    wordlist = "/usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt"
     try:
-        result = subprocess.run(["gobuster", "dir", "-u", url, "-w", wordlist, "-x", "php,txt,log,sql,zip,bak"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        result = subprocess.run(["gobuster", "dir", "-u", url, "-w", GOBUSTER_WORDLIST, "-x", "php,txt,log,sql,zip,bak"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         print("-- Gobuster scan complete!")
         return result.stdout
     except subprocess.CalledProcessError as e:
@@ -279,8 +296,17 @@ def reportGeneration(whatweb, nmap, gobuster, nikto, sqlmap):
 
 # Main function
 
-if __name__ == "__main__":
-    targeturl = input("Enter URL for scanning (e.g. http://127.0.0.1): ").strip()
+def main():
+    """Run the SecuriCore vulnerability assessment workflow."""
+
+    targeturl = input(
+        "Enter URL for scanning (e.g. http://127.0.0.1): "
+    ).strip()
+
+    if not targeturl:
+        print("A target URL is required.")
+        return
+
     cookies = input("Enter cookies (or leave blank): ").strip()
 
     whatwebOutput = whatwebScan(targeturl)
@@ -299,8 +325,12 @@ if __name__ == "__main__":
     sqlmapFiltered = sqlmapResults(sqlmapOutput)
 
     param_results = paramSQLmap()
+
     for url, output in param_results:
-        sqlmapFiltered += f"\n*** Parameterised Scan for {url} ***\n" + sqlmapResults(output)
+        sqlmapFiltered += (
+            f"\n*** Parameterised Scan for {url} ***\n"
+            + sqlmapResults(output)
+        )
 
     reportGeneration(
         whatwebFiltered,
@@ -309,3 +339,7 @@ if __name__ == "__main__":
         niktoFiltered,
         sqlmapFiltered
     )
+
+
+if __name__ == "__main__":
+    main()
